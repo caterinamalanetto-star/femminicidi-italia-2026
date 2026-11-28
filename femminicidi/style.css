@@ -1,13 +1,5 @@
 /* Stili specifici del pezzo "femminicidi" — si appoggiano alle variabili di radar.css */
 
-.r-sub { margin: 0 0 6px; font-weight: 600; color: var(--ink); }
-.f-desc {
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--ink-2);
-  margin: 0;
-}
-
 .f-feed { margin-top: 20px; }
 
 .f-grid {
