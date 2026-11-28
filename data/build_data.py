@@ -64,6 +64,9 @@ FEMMINICIDI = [
     dict(nome="Fatiha El Afghani", eta=44, data="2026-10-19", luogo="Stroncone (TR)",
          causa="Martellate", autore="Mohamoed El Messaoudi", relazione="ex marito",
          categoria="A", nota="Femminicidio art. 577-bis c.p. aggravato da futili motivi. Arrestato."),
+    dict(nome="Ionela Miruna Girneata", eta=23, data="2026-11-26", luogo="Ponte Buggianese (PT)",
+         causa="Manubri da palestra", autore="Andrea Nardini", relazione="fidanzato convivente",
+         categoria="B", nota="Dopo sei anni insieme, lei aveva deciso di lasciarlo: rifiuto di un rapporto affettivo. L'autore si è tolto la vita gettandosi da un viadotto dopo aver chiamato il 112 confessando l'omicidio: reato estinto."),
 ]
 
 ESCLUSE = [
@@ -140,7 +143,6 @@ ESCLUSE = [
     dict(nome="Immacolata Paolino", eta=82, data="2026-11-16", luogo="Serre (SA)", motivo="Partner – contesto di malattia o assistenza", spiegazione="Lei era malata e costretta a letto da tempo."),
     dict(nome="Elda Capuano", eta=88, data="2026-11-17", luogo="Castel San Giorgio (SA)", motivo="Familiare – da approfondire", spiegazione="Il parente ha confessato: l'avrebbe uccisa perché si era intromessa in una lite con la moglie, appena aggredita. Caso limite: da rivalutare."),
     dict(nome="Emma Rosa Rey", eta=61, data="2026-11-17", luogo="Bossico (BG)", motivo="Partner – contesto di malattia o assistenza", spiegazione="Lei, malata, gli avrebbe chiesto di farla finita. Indagini in corso."),
-    dict(nome="Ionela Miruna Garneata", eta=None, data="2026-11-26", luogo="Ponte Buggianese (PT)", motivo="Non verificabile con le fonti allegate", spiegazione="Solo in femminicidioitalia.info: non è nel file NUDM né nel periodo coperto dal Viminale. Da verificare."),
 ]
 
 METODO = {

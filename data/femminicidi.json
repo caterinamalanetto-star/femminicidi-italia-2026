@@ -220,6 +220,17 @@
       "relazione": "ex marito",
       "categoria": "A",
       "nota": "Femminicidio art. 577-bis c.p. aggravato da futili motivi. Arrestato."
+    },
+    {
+      "nome": "Ionela Miruna Girneata",
+      "eta": 23,
+      "data": "2026-11-26",
+      "luogo": "Ponte Buggianese (PT)",
+      "causa": "Manubri da palestra",
+      "autore": "Andrea Nardini",
+      "relazione": "fidanzato convivente",
+      "categoria": "B",
+      "nota": "Dopo sei anni insieme, lei aveva deciso di lasciarlo: rifiuto di un rapporto affettivo. L'autore si è tolto la vita gettandosi da un viadotto dopo aver chiamato il 112 confessando l'omicidio: reato estinto."
     }
   ],
   "escluse": [
@@ -806,14 +817,6 @@
       "luogo": "Bossico (BG)",
       "motivo": "Partner – contesto di malattia o assistenza",
       "spiegazione": "Lei, malata, gli avrebbe chiesto di farla finita. Indagini in corso."
-    },
-    {
-      "nome": "Ionela Miruna Garneata",
-      "eta": null,
-      "data": "2026-11-26",
-      "luogo": "Ponte Buggianese (PT)",
-      "motivo": "Non verificabile con le fonti allegate",
-      "spiegazione": "Solo in femminicidioitalia.info: non è nel file NUDM né nel periodo coperto dal Viminale. Da verificare."
     }
   ],
   "metodo": {
