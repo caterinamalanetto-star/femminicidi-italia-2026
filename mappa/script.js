@@ -27,7 +27,7 @@
       });
 
       // rilievo decrescente di raggio in base alla densita' cosi' i pallini non si strozzano troppo
-      var R_CONF = 2.6, R_ESC = 1.9;
+      var R_CONF = 4.4, R_ESC = 3.2;
 
       var tooltip = document.getElementById("tooltip");
       var wrap = document.querySelector(".m-map-wrap");

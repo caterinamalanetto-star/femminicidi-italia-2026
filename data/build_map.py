@@ -187,7 +187,7 @@ def main():
             seen_xy[key] = n + 1
             if n:
                 ang = n * 2.4
-                r = 2.0 + 0.9 * n
+                r = 3.4 + 1.6 * n
                 x += r * math.cos(ang)
                 y += r * math.sin(ang)
             points.append({

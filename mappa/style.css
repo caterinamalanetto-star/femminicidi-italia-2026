@@ -23,7 +23,7 @@
 }
 
 .m-punto--conf {
-  fill: var(--blue);
+  fill: var(--red);
 }
 
 .m-punto--esc {
@@ -60,7 +60,7 @@
 }
 
 .m-dot--conf {
-  background: var(--blue);
+  background: var(--red);
 }
 
 .m-dot--esc {
@@ -102,7 +102,7 @@
 }
 
 .m-tooltip .m-tooltip__stato--conf {
-  color: var(--blue);
+  color: var(--red);
 }
 
 .m-tooltip .m-tooltip__stato--esc {
