@@ -27,11 +27,11 @@
   <div class="preview">
     <div>
       <p>Desktop (760px)</p>
-      <iframe src="femminicidi/" height="900" style="max-width:760px"></iframe>
+      <iframe src="femminicidi/" height="300" style="max-width:760px"></iframe>
     </div>
     <div style="max-width:360px">
       <p>Mobile (360px)</p>
-      <iframe src="femminicidi/" height="900" style="max-width:360px"></iframe>
+      <iframe src="femminicidi/" height="300" style="max-width:360px"></iframe>
     </div>
   </div>
   <p>Copia e incolla nel CMS:</p>
@@ -45,11 +45,11 @@
   <div class="preview">
     <div>
       <p>Desktop (760px)</p>
-      <iframe src="mappa/" height="1190" style="max-width:760px"></iframe>
+      <iframe src="mappa/" height="300" style="max-width:760px"></iframe>
     </div>
     <div style="max-width:360px">
       <p>Mobile (360px)</p>
-      <iframe src="mappa/" height="1190" style="max-width:360px"></iframe>
+      <iframe src="mappa/" height="300" style="max-width:360px"></iframe>
     </div>
   </div>
   <p>Copia e incolla nel CMS:</p>
@@ -59,13 +59,18 @@
 
 <script>
 fetch("assets/embed.min.js").then(function (r) { return r.text(); }).then(function (js) {
-  js = js.replace("https://ACCOUNT.github.io", "https://caterinamalanetto-star.github.io");
+  var replaced = js.replace("https://ACCOUNT.github.io", "https://caterinamalanetto-star.github.io");
   document.querySelectorAll(".snippet").forEach(function (el) {
     var path = el.getAttribute("data-path"), title = el.getAttribute("data-title"), height = el.getAttribute("data-height");
     el.textContent =
       '<iframe src="https://caterinamalanetto-star.github.io/femminicidi-italia-2026/' + path + '" width="100%" height="' + height + '" frameborder="0" scrolling="no" title="' + title + '"></iframe>\n' +
       '<script>\n' + js + '\n<\/script>';
   });
+  // esegue davvero lo script sulle anteprime qui sopra, cosi' si ridimensionano
+  // esattamente come faranno nel CMS, invece di restare tagliate a un'altezza fissa.
+  var s = document.createElement("script");
+  s.textContent = replaced;
+  document.body.appendChild(s);
 });
 </script>
 </body>
