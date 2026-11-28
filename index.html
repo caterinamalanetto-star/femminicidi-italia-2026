@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Femminicidi in Italia — 2026</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1>Femminicidi in Italia — 2026</h1>
+  <p class="subtitle">Elenco costruito incrociando il report del Viminale, l'Osservatorio Non Una di Meno e femminicidioitalia.info. Criterio: reato di cui all'art. 577-bis c.p.</p>
+  <div class="counter" id="counter">— vittime</div>
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="vittime">Vittime</button>
+    <button class="tab-btn" data-tab="escluse">Escluse</button>
+    <button class="tab-btn" data-tab="metodo">Metodo</button>
+  </nav>
+</header>
+
+<main>
+  <section id="tab-vittime" class="tab-panel active">
+    <div class="grid" id="grid-vittime"></div>
+  </section>
+
+  <section id="tab-escluse" class="tab-panel">
+    <p class="intro-text">Casi non inclusi nell'elenco principale, con il motivo dell'esclusione. Molti riguardano donne uccise da partner o ex per cui il reato di femminicidio (art. 577-bis) non è stato contestato dall'accusa.</p>
+    <table class="escluse-table" id="table-escluse">
+      <thead>
+        <tr><th>Nome</th><th>Età</th><th>Data</th><th>Luogo</th><th>Motivo</th><th>Dettaglio</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="tab-metodo" class="tab-panel">
+    <div class="metodo-content" id="metodo-content"></div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Chiudi">✕</button>
+  <button class="lightbox-prev" id="lightbox-prev" aria-label="Precedente">‹</button>
+  <div class="lightbox-content">
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-overlay">
+      <h2 id="lightbox-name"></h2>
+      <p id="lightbox-meta"></p>
+      <p id="lightbox-note"></p>
+    </div>
+  </div>
+  <button class="lightbox-next" id="lightbox-next" aria-label="Successiva">›</button>
+</div>
+
+<footer class="site-footer">
+  <p>Ultimo aggiornamento: <span id="footer-date"></span>. Fonti: Viminale – Servizio Analisi Criminale, Osservatorio Non Una di Meno, femminicidioitalia.info.</p>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
