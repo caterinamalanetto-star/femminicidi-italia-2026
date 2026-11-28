@@ -146,18 +146,18 @@ ESCLUSE = [
 ]
 
 METODO = {
-    "definizione": "Il reato di femminicidio come previsto dall'art. 577-bis c.p. (in vigore dal 17 dicembre 2025): «Chiunque cagiona la morte di una donna quando il fatto è commesso come atto di odio o di discriminazione o di prevaricazione o come atto di controllo o possesso o dominio in quanto donna, o in relazione al rifiuto della donna di instaurare o mantenere un rapporto affettivo o come atto di limitazione delle sue libertà individuali».",
+    "definizione": "Dal 17 dicembre 2025 la legge (art. 577-bis del codice penale) definisce il femminicidio come l'uccisione di una donna per un motivo legato al fatto di essere donna: odio o discriminazione, volontà di controllarla, possederla o dominarla, il suo rifiuto di iniziare o continuare una relazione, o il tentativo di limitare la sua libertà. Non conta solo chi è l'autore: quasi sempre è il partner o l'ex, ma la legge si applica anche se è un familiare o un conoscente, purché il movente sia quello. Per ogni caso di cronaca abbiamo verificato quali fonti lo confermano e se il movente corrisponde a questa definizione, prima di includerlo.",
     "fonti": [
-        "Viminale – Servizio Analisi Criminale, «Omicidi volontari e femminicidi», ottobre 2026: 15 femminicidi dal 1/1 al 30/9/2026, tutti da partner o ex. Il report non riporta i nomi.",
-        "Osservatorio Non Una di Meno, file 2026 (91 righe, aggiornato al 17/11/2026).",
-        "femminicidioitalia.info, lista 2026 (29 vittime al 26/11/2026)."
+        "Ministero dell'Interno (Viminale): i dati ufficiali, ma solo numeri complessivi, senza nomi — 15 femminicidi tra gennaio e settembre 2026, tutti commessi da un partner o un ex.",
+        "Osservatorio Non Una di Meno: una lista dettagliata con nome della vittima, autore e relazione, ma più ampia della nostra — include anche casi in cui non risulta un movente legato al genere.",
+        "femminicidioitalia.info: una lista pubblica aggiornata quasi in tempo reale, utile per intercettare i casi più recenti ancora privi di altre conferme."
     ],
     "categorie": [
-        "A – 577-bis contestato: il reato di femminicidio risulta formalmente contestato dall'accusa.",
-        "B – autore suicida: partner o ex con movente di separazione o gelosia, reato estinto per morte dell'autore. Con la categoria A, dà esattamente i 15 casi gennaio-settembre del Viminale, ma quest'ultimo non conferma i nomi.",
-        "C – fatti conformi al 577-bis: il reato non è contestato, ma i fatti riportati dalle fonti corrispondono a un elemento del testo della norma (odio, discriminazione, prevaricazione, controllo, possesso, dominio in quanto donna; rifiuto di un rapporto; limitazione della libertà). L'autore può essere chiunque, anche un familiare: il legame familiare da solo non basta né esclude il reato, contano movente e dinamica. Valutazione giornalistica, non giudiziaria."
+        "A — Il femminicidio è stato formalmente contestato dalla procura: il caso più certo.",
+        "B — Chi ha ucciso si è tolto la vita: il processo non si farà mai perché il reato si estingue con la morte dell'autore, ma i fatti ricostruiti (una separazione, la gelosia) corrispondono comunque alla definizione.",
+        "C — Alla persona è stato contestato un altro reato (di solito omicidio volontario), ma i fatti riportati dalle fonti coincidono comunque con la definizione legale di femminicidio: può essere un partner il cui reato non è stato ancora riqualificato, oppure un familiare o un conoscente con un movente di controllo, possesso o rifiuto di una relazione. È una nostra valutazione giornalistica sui fatti, non una qualificazione del tribunale."
     ],
-    "limiti": "I dati sono operativi: un'accusa può essere riqualificata nel corso delle indagini (è già successo per Rebaudo e D'Alessandro). Molti casi esclusi sono femminicidi secondo i criteri Istat (vittima uccisa da partner o ex) anche se il 577-bis non è stato contestato dall'accusa: sono segnalati come tali nella lista delle escluse."
+    "limiti": "È un conteggio che può cambiare: un'accusa può essere riqualificata nel corso delle indagini, come è già successo in due casi di questa lista (Rebaudo e D'Alessandro), facendoli uscire o entrare nel conteggio. Inoltre molti dei casi che abbiamo escluso sarebbero comunque femminicidi secondo la definizione più ampia usata dall'Istat (qualunque donna uccisa da un partner o da un ex, a prescindere dal movente), anche se la procura non ha contestato il 577-bis: lo segnaliamo caso per caso nella lista qui sopra."
 }
 
 out = {"aggiornato_al": "2026-11-28", "femminicidi": FEMMINICIDI, "escluse": ESCLUSE, "metodo": METODO}

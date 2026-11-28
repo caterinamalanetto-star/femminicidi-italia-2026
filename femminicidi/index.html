@@ -30,9 +30,9 @@
   </section>
 
   <details class="f-panel" id="panel-escluse">
-    <summary id="escluse-summary">Perché non sono di più: i casi esclusi e il motivo</summary>
+    <summary id="escluse-summary">I casi esclusi e il motivo</summary>
     <div class="f-panel__body">
-      <p class="f-panel__intro" id="escluse-intro">Altri nomi circolati come femminicidi nel 2026 non sono stati inclusi: il movente di genere non risulta, oppure manca un accertamento sufficiente. Ecco l'elenco e, per ciascuno, il motivo.</p>
+      <p class="f-panel__intro" id="escluse-intro">Osservatori come Non Una di Meno contano ogni donna uccisa, anche quando l'autore è un familiare senza un movente legato al genere, o quando si tratta di un suicidio: per questo i loro numeri sono più alti dei nostri. Qui restano fuori i casi in cui non c'è nessun elemento della definizione di femminicidio (odio o discriminazione verso le donne, controllo, possesso, dominio, rifiuto di un rapporto affettivo o limitazione della libertà): un figlio che uccide la madre malata, una lite finita male tra sconosciuti, un suicidio. Ecco l'elenco di questi casi e, per ciascuno, perché non sono stati contati qui.</p>
       <table class="f-table" id="table-escluse">
         <thead>
           <tr><th>Nome</th><th>Età</th><th>Data</th><th>Luogo</th><th>Motivo</th></tr>
@@ -174,8 +174,6 @@
   }
 
   function renderEscluse(lista) {
-    document.getElementById("escluse-summary").textContent = "Perché non sono " + lista.length + " di più: i casi esclusi e il motivo";
-    document.getElementById("escluse-intro").textContent = "Altri " + lista.length + " nomi circolati come femminicidi nel 2026 non sono stati inclusi: il movente di genere non risulta, oppure manca un accertamento sufficiente. Ecco l'elenco e, per ciascuno, il motivo.";
     var tbody = document.querySelector("#table-escluse tbody");
     tbody.innerHTML = "";
     lista.forEach(function (v) {
