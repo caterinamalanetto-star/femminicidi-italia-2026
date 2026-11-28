@@ -43,13 +43,6 @@
   filter: grayscale(1) sepia(.35) saturate(2.3) hue-rotate(-32deg) brightness(.92) contrast(1.02);
   transition: transform .35s ease, filter .35s ease;
 }
-.f-card::after {
-  content: "";
-  position: absolute; inset: 0;
-  background: linear-gradient(to bottom, rgba(161, 20, 20, .12), rgba(30, 10, 10, .4) 92%);
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
 .f-card:hover img, .f-card:focus-visible img {
   transform: scale(1.05);
   filter: grayscale(1) sepia(.35) saturate(2.5) hue-rotate(-32deg) brightness(1.02) contrast(1);
@@ -58,7 +51,6 @@
 .f-card.is-placeholder {
   background: repeating-linear-gradient(135deg, var(--grey-4), var(--grey-4) 6px, var(--grey-5) 6px, var(--grey-5) 12px);
 }
-.f-card.is-placeholder::after { content: none; }
 .f-card.is-placeholder .f-card__name {
   opacity: 1;
   transform: translateY(0);
