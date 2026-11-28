@@ -35,16 +35,37 @@
     </div>
   </div>
   <p>Copia e incolla nel CMS:</p>
-  <pre id="snippet"></pre>
-  <button onclick="navigator.clipboard.writeText(document.getElementById('snippet').textContent)">Copia</button>
+  <pre class="snippet" data-path="femminicidi/" data-title="Ventuno donne uccise per femminicidio in Italia nel 2026" data-height="900"></pre>
+  <button onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)">Copia</button>
+</div>
+
+<div class="item">
+  <h2>Dove sono avvenuti i femminicidi in Italia nel 2026</h2>
+  <p>Mappa dell'Italia con i comuni dei casi accertati (blu) ed esclusi (grigio).</p>
+  <div class="preview">
+    <div>
+      <p>Desktop (760px)</p>
+      <iframe src="mappa/" height="1190" style="max-width:760px"></iframe>
+    </div>
+    <div style="max-width:360px">
+      <p>Mobile (360px)</p>
+      <iframe src="mappa/" height="1190" style="max-width:360px"></iframe>
+    </div>
+  </div>
+  <p>Copia e incolla nel CMS:</p>
+  <pre class="snippet" data-path="mappa/" data-title="Dove sono avvenuti i femminicidi in Italia nel 2026" data-height="1190"></pre>
+  <button onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)">Copia</button>
 </div>
 
 <script>
 fetch("assets/embed.min.js").then(function (r) { return r.text(); }).then(function (js) {
   js = js.replace("https://ACCOUNT.github.io", "https://caterinamalanetto-star.github.io");
-  document.getElementById("snippet").textContent =
-    '<iframe src="https://caterinamalanetto-star.github.io/femminicidi-italia-2026/femminicidi/" width="100%" height="900" frameborder="0" scrolling="no" title="Ventuno donne uccise per femminicidio in Italia nel 2026"></iframe>\n' +
-    '<script>\n' + js + '\n<\/script>';
+  document.querySelectorAll(".snippet").forEach(function (el) {
+    var path = el.getAttribute("data-path"), title = el.getAttribute("data-title"), height = el.getAttribute("data-height");
+    el.textContent =
+      '<iframe src="https://caterinamalanetto-star.github.io/femminicidi-italia-2026/' + path + '" width="100%" height="' + height + '" frameborder="0" scrolling="no" title="' + title + '"></iframe>\n' +
+      '<script>\n' + js + '\n<\/script>';
+  });
 });
 </script>
 </body>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La mappa dei femminicidi in Italia nel 2026 – Radar QN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&display=swap">
+<link rel="stylesheet" href="../assets/radar.css">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="../assets/radar.js"></script>
+</head>
+<body>
+<main class="radar">
+  <header>
+    <h1 class="r-title">Dove sono avvenuti i femminicidi in Italia nel 2026</h1>
+    <p class="r-sub">21 casi accertati e 73 casi esclusi, comune per comune</p>
+  </header>
+
+  <section class="m-map-wrap">
+    <svg id="map-svg" class="m-map" viewBox="0 0 100 100" role="img" aria-label="Mappa dell'Italia con i comuni dei femminicidi accertati ed esclusi nel 2026">
+      <g id="map-regioni"></g>
+      <g id="map-punti"></g>
+    </svg>
+    <div class="m-legend">
+      <span class="m-legend__item"><i class="m-dot m-dot--conf"></i> Caso accertato</span>
+      <span class="m-legend__item"><i class="m-dot m-dot--esc"></i> Caso escluso</span>
+    </div>
+    <div class="m-tooltip" id="tooltip" hidden></div>
+  </section>
+
+  <details class="f-panel" id="panel-nota">
+    <summary>Come leggere la mappa</summary>
+    <div class="f-panel__body">
+      <p class="f-panel__intro">Ogni pallino è un caso, posizionato sul comune in cui è avvenuto. I pallini blu sono i 21 femminicidi accertati nel 2026 secondo la nostra classificazione; quelli grigi sono i 73 casi che abbiamo esaminato e escluso, perché mancava un elemento della definizione di femminicidio (per i dettagli di ciascuno, vedi il pezzo "I casi esclusi e il motivo"). Quando più casi sono avvenuti nello stesso comune, i pallini si sfalsano leggermente per restare visibili tutti.</p>
+    </div>
+  </details>
+
+  <footer class="r-foot">
+    <span>Fonte: Ministero dell'Interno, Non Una di Meno, femminicidioitalia.info — elaborazione propria</span>
+    <span>Elaborazione Radar – QN</span>
+  </footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
