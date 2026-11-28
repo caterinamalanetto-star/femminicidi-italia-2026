@@ -1,62 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Femminicidi in Italia — 2026</title>
-<link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>femminicidi-italia-2026 — indice dataviz</title>
+<style>
+  body { font-family: -apple-system, Arial, sans-serif; max-width: 880px; margin: 32px auto; padding: 0 16px; color: #1a1a1a; }
+  h1 { font-size: 20px; }
+  .item { border: 1px solid #e3e3e3; border-radius: 6px; padding: 16px; margin-bottom: 24px; }
+  .item h2 { font-size: 16px; margin: 0 0 8px; }
+  iframe { border: 0; width: 100%; }
+  .preview { display: flex; gap: 16px; flex-wrap: wrap; margin: 12px 0; }
+  .preview > div { flex: 1 1 320px; }
+  .preview p { font-size: 12px; color: #6b6b6b; margin: 4px 0; }
+  pre { background: #f7f8f9; padding: 12px; border-radius: 4px; overflow-x: auto; font-size: 12px; }
+  a { color: #1f4fd1; }
+</style>
 </head>
 <body>
+<h1>Dataviz Radar — femminicidi-italia-2026</h1>
+<p>Pezzi pubblicati con GitHub Pages da incorporare negli articoli di Quotidiano Nazionale con un iframe.</p>
 
-<header class="site-header">
-  <h1>Femminicidi in Italia — 2026</h1>
-  <p class="subtitle">Elenco costruito incrociando il report del Viminale, l'Osservatorio Non Una di Meno e femminicidioitalia.info. Criterio: reato di cui all'art. 577-bis c.p.</p>
-  <div class="counter" id="counter">— vittime</div>
-  <nav class="tabs">
-    <button class="tab-btn active" data-tab="vittime">Vittime</button>
-    <button class="tab-btn" data-tab="escluse">Escluse</button>
-    <button class="tab-btn" data-tab="metodo">Metodo</button>
-  </nav>
-</header>
-
-<main>
-  <section id="tab-vittime" class="tab-panel active">
-    <div class="grid" id="grid-vittime"></div>
-  </section>
-
-  <section id="tab-escluse" class="tab-panel">
-    <p class="intro-text">Casi non inclusi nell'elenco principale, con il motivo dell'esclusione. Molti riguardano donne uccise da partner o ex per cui il reato di femminicidio (art. 577-bis) non è stato contestato dall'accusa.</p>
-    <table class="escluse-table" id="table-escluse">
-      <thead>
-        <tr><th>Nome</th><th>Età</th><th>Data</th><th>Luogo</th><th>Motivo</th><th>Dettaglio</th></tr>
-      </thead>
-      <tbody></tbody>
-    </table>
-  </section>
-
-  <section id="tab-metodo" class="tab-panel">
-    <div class="metodo-content" id="metodo-content"></div>
-  </section>
-</main>
-
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lightbox-close" aria-label="Chiudi">✕</button>
-  <button class="lightbox-prev" id="lightbox-prev" aria-label="Precedente">‹</button>
-  <div class="lightbox-content">
-    <img id="lightbox-img" src="" alt="">
-    <div class="lightbox-overlay">
-      <h2 id="lightbox-name"></h2>
-      <p id="lightbox-meta"></p>
-      <p id="lightbox-note"></p>
+<div class="item">
+  <h2>Venti donne uccise per femminicidio in Italia nel 2026</h2>
+  <p>Feed fotografico dei casi verificati, con elenco dei casi esclusi e metodo di classificazione.</p>
+  <div class="preview">
+    <div>
+      <p>Desktop (760px)</p>
+      <iframe src="femminicidi/" height="900" style="max-width:760px"></iframe>
+    </div>
+    <div style="max-width:360px">
+      <p>Mobile (360px)</p>
+      <iframe src="femminicidi/" height="900" style="max-width:360px"></iframe>
     </div>
   </div>
-  <button class="lightbox-next" id="lightbox-next" aria-label="Successiva">›</button>
+  <p>Copia e incolla nel CMS:</p>
+  <pre id="snippet"></pre>
+  <button onclick="navigator.clipboard.writeText(document.getElementById('snippet').textContent)">Copia</button>
 </div>
 
-<footer class="site-footer">
-  <p>Ultimo aggiornamento: <span id="footer-date"></span>. Fonti: Viminale – Servizio Analisi Criminale, Osservatorio Non Una di Meno, femminicidioitalia.info.</p>
-</footer>
-
-<script src="js/app.js"></script>
+<script>
+fetch("assets/embed.min.js").then(function (r) { return r.text(); }).then(function (js) {
+  js = js.replace("https://ACCOUNT.github.io", "https://caterinamalanetto-star.github.io");
+  document.getElementById("snippet").textContent =
+    '<iframe src="https://caterinamalanetto-star.github.io/femminicidi-italia-2026/femminicidi/" width="100%" height="900" frameborder="0" scrolling="no" title="Venti donne uccise per femminicidio in Italia nel 2026"></iframe>\n' +
+    '<script>\n' + js + '\n<\/script>';
+});
+</script>
 </body>
 </html>

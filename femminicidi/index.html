@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le donne uccise per femminicidio in Italia nel 2026 – Radar QN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&display=swap">
+<link rel="stylesheet" href="../assets/radar.css">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="../assets/radar.js"></script>
+</head>
+<body>
+<main class="radar">
+  <header>
+    <h1 class="r-title">Venti donne uccise per femminicidio in Italia nel 2026</h1>
+    <p class="r-sub">Casi verificati su fonti Viminale, Non Una di Meno e femminicidioitalia.info, secondo la definizione dell'art. 577-bis del codice penale</p>
+  </header>
+
+  <div class="r-big" id="big" aria-hidden="true">
+    <span class="r-big__num" id="big-num">&nbsp;</span>
+    <span class="r-big__label" id="big-label">femminicidi accertati nel 2026</span>
+  </div>
+
+  <section class="f-feed" id="feed" aria-label="Fotografie delle vittime">
+    <div class="f-grid" id="grid-vittime"></div>
+    <p class="f-hint">Passa il cursore su una foto per il nome, tocca o clicca per i dettagli.</p>
+  </section>
+
+  <details class="f-panel" id="panel-escluse">
+    <summary>Perché non sono 74 di più: i casi esclusi e il motivo</summary>
+    <div class="f-panel__body">
+      <p class="f-panel__intro">Altri 74 nomi circolati come femminicidi nel 2026 non sono stati inclusi: il movente di genere non risulta, oppure manca un accertamento sufficiente. Ecco l'elenco e, per ciascuno, il motivo.</p>
+      <table class="f-table" id="table-escluse">
+        <thead>
+          <tr><th>Nome</th><th>Età</th><th>Data</th><th>Luogo</th><th>Motivo</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="f-panel" id="panel-metodo">
+    <summary>Come è stato classificato ogni caso</summary>
+    <div class="f-panel__body" id="metodo-content"></div>
+  </details>
+
+  <footer class="r-foot">
+    <span>Fonte: Ministero dell'Interno, Non Una di Meno, femminicidioitalia.info — aggiornato al <span id="footer-date"></span></span>
+    <span>Elaborazione Radar – QN</span>
+  </footer>
+</main>
+
+<div class="f-lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+  <button class="f-lightbox__close" id="lightbox-close" aria-label="Chiudi">&times;</button>
+  <button class="f-lightbox__nav f-lightbox__prev" id="lightbox-prev" aria-label="Precedente">&#8249;</button>
+  <button class="f-lightbox__nav f-lightbox__next" id="lightbox-next" aria-label="Successiva">&#8250;</button>
+  <div class="f-lightbox__content">
+    <img id="lightbox-img" alt="">
+    <div class="f-lightbox__overlay">
+      <h2 id="lightbox-name"></h2>
+      <p id="lightbox-meta"></p>
+      <p id="lightbox-note"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var R = Radar, fmt = R.fmt;
+  var MESI = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+
+  function fmtData(iso) {
+    if (!iso) return "";
+    var p = iso.split("-");
+    return parseInt(p[2], 10) + " " + MESI[parseInt(p[1], 10) - 1] + " " + p[0];
+  }
+  function slugify(nome) {
+    return nome.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  }
+
+  var DATA = null, currentIndex = 0;
+
+  fetch("../data/femminicidi.json").then(function (r) { return r.json(); }).then(function (json) {
+    DATA = json;
+    document.getElementById("footer-date").textContent = fmtData(json.aggiornato_al);
+
+    var f0 = function (v) { return fmt(v, 0); };
+    var bigNum = document.getElementById("big-num"), total = json.femminicidi.length;
+    if (R.reduced) {
+      bigNum.textContent = f0(total);
+    } else {
+      bigNum.textContent = f0(0);
+      R.onFirstView(document.getElementById("big"), function () {
+        var start = null, dur = 750;
+        function step(ts) {
+          if (!start) start = ts;
+          var t = Math.min(1, (ts - start) / dur);
+          var eased = 1 - Math.pow(1 - t, 3);
+          bigNum.textContent = f0(Math.round(total * eased));
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    renderVittime(json.femminicidi);
+    renderEscluse(json.escluse);
+    renderMetodo(json.metodo);
+    setupLightbox();
+  }).catch(function (e) {
+    document.getElementById("grid-vittime").innerHTML = "<p>Impossibile caricare i dati: " + e + "</p>";
+  });
+
+  function renderVittime(lista) {
+    var grid = document.getElementById("grid-vittime");
+    grid.innerHTML = "";
+    lista.forEach(function (v, i) {
+      var slug = slugify(v.nome);
+      var card = document.createElement("div");
+      card.className = "f-card";
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", v.nome);
+
+      var img = document.createElement("img");
+      img.src = "../img/vittime/" + slug + ".jpg";
+      img.alt = v.nome;
+      img.loading = "lazy";
+      img.onerror = function () { card.classList.add("is-placeholder"); img.remove(); };
+
+      var label = document.createElement("div");
+      label.className = "f-card__name";
+      label.textContent = v.nome;
+
+      card.appendChild(img);
+      card.appendChild(label);
+      card.addEventListener("click", function () { openLightbox(i); });
+      card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(i); } });
+      grid.appendChild(card);
+    });
+  }
+
+  function renderEscluse(lista) {
+    var tbody = document.querySelector("#table-escluse tbody");
+    tbody.innerHTML = "";
+    lista.forEach(function (v) {
+      var tr = document.createElement("tr");
+      var tdN = document.createElement("td"); tdN.textContent = v.nome;
+      var tdE = document.createElement("td"); tdE.textContent = v.eta != null ? v.eta : "—";
+      var tdD = document.createElement("td"); tdD.textContent = fmtData(v.data);
+      var tdL = document.createElement("td"); tdL.textContent = v.luogo;
+      var tdM = document.createElement("td"); tdM.textContent = v.motivo;
+      tr.appendChild(tdN); tr.appendChild(tdE); tr.appendChild(tdD); tr.appendChild(tdL); tr.appendChild(tdM);
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderMetodo(metodo) {
+    var el = document.getElementById("metodo-content");
+    var html = "<p>" + metodo.definizione + "</p>";
+    html += "<p class=\"f-panel__label\">Fonti</p><ul>" + metodo.fonti.map(function (f) { return "<li>" + f + "</li>"; }).join("") + "</ul>";
+    html += "<p class=\"f-panel__label\">Come sono classificati i casi</p><ul>" + metodo.categorie.map(function (c) { return "<li>" + c + "</li>"; }).join("") + "</ul>";
+    html += "<p class=\"f-panel__label\">Limiti</p><p>" + metodo.limiti + "</p>";
+    el.innerHTML = html;
+  }
+
+  function setupLightbox() {
+    document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+    document.getElementById("lightbox-prev").addEventListener("click", function () { step(-1); });
+    document.getElementById("lightbox-next").addEventListener("click", function () { step(1); });
+    document.getElementById("lightbox").addEventListener("click", function (e) { if (e.target.id === "lightbox") closeLightbox(); });
+    document.addEventListener("keydown", function (e) {
+      if (document.getElementById("lightbox").getAttribute("aria-hidden") === "true") return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+    });
+  }
+  function openLightbox(i) { currentIndex = i; updateLightbox(); document.getElementById("lightbox").setAttribute("aria-hidden", "false"); }
+  function closeLightbox() { document.getElementById("lightbox").setAttribute("aria-hidden", "true"); }
+  function step(dir) { var n = DATA.femminicidi.length; currentIndex = (currentIndex + dir + n) % n; updateLightbox(); }
+  function updateLightbox() {
+    var v = DATA.femminicidi[currentIndex], slug = slugify(v.nome);
+    var img = document.getElementById("lightbox-img");
+    img.src = "../img/vittime/" + slug + ".jpg";
+    img.alt = v.nome;
+    document.getElementById("lightbox-name").textContent = v.nome;
+    document.getElementById("lightbox-meta").textContent =
+      (v.eta ? v.eta + " anni — " : "") + fmtData(v.data) + " — " + v.luogo + " — " + v.causa;
+    document.getElementById("lightbox-note").textContent = v.nota || "";
+  }
+})();
+</script>
+</body>
+</html>

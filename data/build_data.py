@@ -159,6 +159,6 @@ METODO = {
 }
 
 out = {"aggiornato_al": "2026-11-28", "femminicidi": FEMMINICIDI, "escluse": ESCLUSE, "metodo": METODO}
-with open("/home/claude/femminicidi-italia-2026/data.json", "w", encoding="utf-8") as f:
+with open("/home/claude/femminicidi-italia-2026/data/femminicidi.json", "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=2)
 print("femminicidi:", len(FEMMINICIDI), "escluse:", len(ESCLUSE))
