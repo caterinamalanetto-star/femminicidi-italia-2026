@@ -1,11 +1,35 @@
 /* Stili specifici del pezzo "femminicidi" — si appoggiano alle variabili di radar.css */
 
+.r-sub { margin: 0 0 6px; font-weight: 600; color: var(--ink); }
+.f-desc {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 0;
+}
+
 .f-feed { margin-top: 20px; }
 
 .f-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
   gap: 8px;
+}
+
+/* Su desktop il contenitore si allarga, ma solo il feed fotografico ne approfitta:
+   testata, pannelli e piede restano a una larghezza di lettura confortevole. */
+@media (min-width: 900px) {
+  .radar { max-width: 1180px; }
+  .radar > header,
+  .r-big,
+  .f-panel,
+  .r-foot {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .f-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .f-hint { max-width: 760px; margin-left: auto; margin-right: auto; }
 }
 
 .f-card {
@@ -24,23 +48,41 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: grayscale(1) sepia(.35) saturate(2.6) hue-rotate(-32deg) brightness(.6) contrast(1.18);
+  filter: grayscale(1) sepia(.35) saturate(2.3) hue-rotate(-32deg) brightness(.92) contrast(1.02);
   transition: transform .35s ease, filter .35s ease;
 }
 .f-card::after {
   content: "";
   position: absolute; inset: 0;
-  background: linear-gradient(to bottom, rgba(161, 20, 20, .18), rgba(10, 8, 8, .78) 92%);
+  background: linear-gradient(to bottom, rgba(161, 20, 20, .12), rgba(30, 10, 10, .4) 92%);
   mix-blend-mode: multiply;
   pointer-events: none;
 }
 .f-card:hover img, .f-card:focus-visible img {
   transform: scale(1.05);
-  filter: grayscale(1) sepia(.35) saturate(2.8) hue-rotate(-32deg) brightness(.72) contrast(1.1);
+  filter: grayscale(1) sepia(.35) saturate(2.5) hue-rotate(-32deg) brightness(1.02) contrast(1);
 }
 
 .f-card.is-placeholder {
   background: repeating-linear-gradient(135deg, var(--grey-4), var(--grey-4) 6px, var(--grey-5) 6px, var(--grey-5) 12px);
+}
+.f-card.is-placeholder::after { content: none; }
+.f-card.is-placeholder .f-card__name {
+  opacity: 1;
+  transform: translateY(0);
+  color: var(--ink);
+  text-shadow: none;
+  top: 0; bottom: auto;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.f-card.is-placeholder .f-card__reason {
+  display: block;
+  font: 400 11px/1.3 var(--sans);
+  color: var(--ink-2);
 }
 
 .f-card__name {
@@ -136,7 +178,15 @@
   object-fit: contain;
   display: block;
   border-radius: 4px;
-  filter: grayscale(1) sepia(.35) saturate(2.6) hue-rotate(-32deg) brightness(.68) contrast(1.15);
+  background: var(--grey-5);
+  filter: grayscale(1) sepia(.35) saturate(2.3) hue-rotate(-32deg) brightness(.95) contrast(1.02);
+}
+.f-lightbox__placeholder {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 40vh;
+  border-radius: 4px;
+  background: repeating-linear-gradient(135deg, var(--grey-4), var(--grey-4) 8px, var(--grey-5) 8px, var(--grey-5) 16px);
 }
 .f-lightbox__overlay {
   background: #120e0e;

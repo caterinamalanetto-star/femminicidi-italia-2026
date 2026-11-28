@@ -16,7 +16,8 @@
 <main class="radar">
   <header>
     <h1 class="r-title">Venti donne uccise per femminicidio in Italia nel 2026</h1>
-    <p class="r-sub">Casi verificati su fonti Viminale, Non Una di Meno e femminicidioitalia.info, secondo la definizione dell'art. 577-bis del codice penale</p>
+    <p class="r-sub">Casi di femminicidio registrati fino ad oggi (28/11/2026)</p>
+    <p class="f-desc">Un femminicidio su fonti incrociate e verificate (Ministero dell'Interno, Non Una di Meno, femminicidioitalia.info), classificato secondo l'art. 577-bis del codice penale: non solo i delitti di un partner o ex partner, ma ogni omicidio di una donna motivato da discriminazione, controllo, dominio o rifiuto della sua libertà, anche quando l'autore è un familiare. Sotto il feed, l'elenco dei casi esclusi e il metodo di classificazione, con le fonti e i limiti del conteggio.</p>
   </header>
 
   <div class="r-big" id="big" aria-hidden="true">
@@ -59,6 +60,7 @@
   <button class="f-lightbox__nav f-lightbox__next" id="lightbox-next" aria-label="Successiva">&#8250;</button>
   <div class="f-lightbox__content">
     <img id="lightbox-img" alt="">
+    <div id="lightbox-placeholder" class="f-lightbox__placeholder" hidden></div>
     <div class="f-lightbox__overlay">
       <h2 id="lightbox-name"></h2>
       <p id="lightbox-meta"></p>
@@ -82,7 +84,17 @@
       .replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
   }
 
-  var DATA = null, currentIndex = 0;
+  var DATA = null, ORDER = [], currentPos = 0;
+  var MOTIVO_FOTO_MANCANTE = "Foto non disponibile: non è stato possibile reperire un'immagine pubblicabile di questa persona.";
+
+  function photoExists(src) {
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.onload = function () { resolve(true); };
+      img.onerror = function () { resolve(false); };
+      img.src = src;
+    });
+  }
 
   fetch("../data/femminicidi.json").then(function (r) { return r.json(); }).then(function (json) {
     DATA = json;
@@ -107,7 +119,17 @@
       });
     }
 
-    renderVittime(json.femminicidi);
+    // Precarica le foto per sapere quali mancano, così i segnaposto vanno in fondo al feed.
+    Promise.all(json.femminicidi.map(function (v, i) {
+      var slug = slugify(v.nome);
+      return photoExists("../img/vittime/" + slug + ".jpg").then(function (ok) { return { i: i, ok: ok }; });
+    })).then(function (results) {
+      var withPhoto = results.filter(function (r) { return r.ok; }).map(function (r) { return r.i; });
+      var withoutPhoto = results.filter(function (r) { return !r.ok; }).map(function (r) { return r.i; });
+      ORDER = withPhoto.concat(withoutPhoto);
+      renderVittime();
+    });
+
     renderEscluse(json.escluse);
     renderMetodo(json.metodo);
     setupLightbox();
@@ -115,10 +137,11 @@
     document.getElementById("grid-vittime").innerHTML = "<p>Impossibile caricare i dati: " + e + "</p>";
   });
 
-  function renderVittime(lista) {
+  function renderVittime() {
     var grid = document.getElementById("grid-vittime");
     grid.innerHTML = "";
-    lista.forEach(function (v, i) {
+    ORDER.forEach(function (origIndex, pos) {
+      var v = DATA.femminicidi[origIndex];
       var slug = slugify(v.nome);
       var card = document.createElement("div");
       card.className = "f-card";
@@ -130,7 +153,14 @@
       img.src = "../img/vittime/" + slug + ".jpg";
       img.alt = v.nome;
       img.loading = "lazy";
-      img.onerror = function () { card.classList.add("is-placeholder"); img.remove(); };
+      img.onerror = function () {
+        card.classList.add("is-placeholder");
+        img.remove();
+        var reason = document.createElement("span");
+        reason.className = "f-card__reason";
+        reason.textContent = MOTIVO_FOTO_MANCANTE;
+        label.appendChild(reason);
+      };
 
       var label = document.createElement("div");
       label.className = "f-card__name";
@@ -138,8 +168,8 @@
 
       card.appendChild(img);
       card.appendChild(label);
-      card.addEventListener("click", function () { openLightbox(i); });
-      card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(i); } });
+      card.addEventListener("click", function () { openLightbox(pos); });
+      card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(pos); } });
       grid.appendChild(card);
     });
   }
@@ -180,18 +210,28 @@
       if (e.key === "ArrowRight") step(1);
     });
   }
-  function openLightbox(i) { currentIndex = i; updateLightbox(); document.getElementById("lightbox").setAttribute("aria-hidden", "false"); }
+  function openLightbox(pos) { currentPos = pos; updateLightbox(); document.getElementById("lightbox").setAttribute("aria-hidden", "false"); }
   function closeLightbox() { document.getElementById("lightbox").setAttribute("aria-hidden", "true"); }
-  function step(dir) { var n = DATA.femminicidi.length; currentIndex = (currentIndex + dir + n) % n; updateLightbox(); }
+  function step(dir) { var n = ORDER.length; currentPos = (currentPos + dir + n) % n; updateLightbox(); }
   function updateLightbox() {
-    var v = DATA.femminicidi[currentIndex], slug = slugify(v.nome);
+    var v = DATA.femminicidi[ORDER[currentPos]], slug = slugify(v.nome);
     var img = document.getElementById("lightbox-img");
-    img.src = "../img/vittime/" + slug + ".jpg";
-    img.alt = v.nome;
+    var placeholder = document.getElementById("lightbox-placeholder");
     document.getElementById("lightbox-name").textContent = v.nome;
     document.getElementById("lightbox-meta").textContent =
       (v.eta ? v.eta + " anni — " : "") + fmtData(v.data) + " — " + v.luogo + " — " + v.causa;
-    document.getElementById("lightbox-note").textContent = v.nota || "";
+    img.hidden = false;
+    placeholder.hidden = true;
+    img.onerror = function () {
+      img.hidden = true;
+      placeholder.hidden = false;
+      document.getElementById("lightbox-note").textContent = MOTIVO_FOTO_MANCANTE + (v.nota ? " " + v.nota : "");
+    };
+    img.onload = function () {
+      document.getElementById("lightbox-note").textContent = v.nota || "";
+    };
+    img.alt = v.nome;
+    img.src = "../img/vittime/" + slug + ".jpg";
   }
 })();
 </script>
