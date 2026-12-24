@@ -86,15 +86,6 @@
   var DATA = null, ORDER = [], currentPos = 0;
   var MOTIVO_FOTO_MANCANTE = "Foto non disponibile.";
 
-  function photoExists(src) {
-    return new Promise(function (resolve) {
-      var img = new Image();
-      img.onload = function () { resolve(true); };
-      img.onerror = function () { resolve(false); };
-      img.src = src;
-    });
-  }
-
   fetch("../data/femminicidi.json").then(function (r) { return r.json(); }).then(function (json) {
     DATA = json;
     document.getElementById("footer-date").textContent = fmtData(json.aggiornato_al);
@@ -118,16 +109,11 @@
       });
     }
 
-    // Precarica le foto per sapere quali mancano, così i segnaposto vanno in fondo al feed.
-    Promise.all(json.femminicidi.map(function (v, i) {
-      var slug = slugify(v.nome);
-      return photoExists("../img/vittime/" + slug + ".jpg").then(function (ok) { return { i: i, ok: ok }; });
-    })).then(function (results) {
-      var withPhoto = results.filter(function (r) { return r.ok; }).map(function (r) { return r.i; });
-      var withoutPhoto = results.filter(function (r) { return !r.ok; }).map(function (r) { return r.i; });
-      ORDER = withPhoto.concat(withoutPhoto);
-      renderVittime();
+    // Il feed segue l'ordine cronologico, anche per chi non ha una foto (sagoma al posto dell'immagine).
+    ORDER = json.femminicidi.map(function (v, i) { return i; }).sort(function (a, b) {
+      return json.femminicidi[a].data.localeCompare(json.femminicidi[b].data) || a - b;
     });
+    renderVittime();
 
     renderEscluse(json.escluse);
     renderMetodo(json.metodo);
