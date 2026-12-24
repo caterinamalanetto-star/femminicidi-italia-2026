@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Genera data.json a partire dai dati raccolti (Viminale, NUDM, femminicidioitalia.info)."""
-import json
+import json, os
 
 FEMMINICIDI = [
     dict(nome="Linda Iyekeoretin", eta=33, data="2026-01-06", luogo="Castel Volturno (CE)",
@@ -60,13 +60,25 @@ FEMMINICIDI = [
          categoria="B", nota="Lei aveva interrotto la relazione. L'autore si è tolto la vita: reato estinto."),
     dict(nome="Pierina Buffon", eta=69, data="2026-10-16", luogo="Cassano Magnago (VA)",
          causa="Investimento con l'auto", autore="Fulvio Ielmini", relazione="ex partner",
-         categoria="C", nota="Non accettava la fine della relazione: rifiuto di un rapporto affettivo. Reato contestato: omicidio volontario."),
+         categoria="A", nota="Non accettava la fine della relazione: rifiuto di un rapporto affettivo. Femminicidio aggravato contestato. Arrestato."),
     dict(nome="Fatiha El Afghani", eta=44, data="2026-10-19", luogo="Stroncone (TR)",
          causa="Martellate", autore="Mohamoed El Messaoudi", relazione="ex marito",
          categoria="A", nota="Femminicidio art. 577-bis c.p. aggravato da futili motivi. Arrestato."),
     dict(nome="Ionela Miruna Girneata", eta=23, data="2026-11-26", luogo="Ponte Buggianese (PT)",
          causa="Manubri da palestra", autore="Andrea Nardini", relazione="fidanzato convivente",
          categoria="B", nota="Dopo sei anni insieme, lei aveva deciso di lasciarlo: rifiuto di un rapporto affettivo. L'autore si è tolto la vita gettandosi da un viadotto dopo aver chiamato il 112 confessando l'omicidio: reato estinto."),
+    dict(nome="Floriana Gurrieri", eta=28, data="2026-12-15", luogo="Ragusa (RG)",
+         causa="Coltellate", autore="Bledar Hoxhaj", relazione="ex partner",
+         categoria="A", nota="Lei aveva interrotto la relazione. Uccisa nella notte tra il 14 e il 15 dicembre. L'ex è accusato di femminicidio: fermo convalidato."),
+    dict(nome="Negica Stojkova", eta=56, data="2026-12-15", luogo="Dogliani (CN)",
+         causa="Coltellate", autore="Zoran Taneski", relazione="marito",
+         categoria="B", nota="La figlia ha riferito ai magistrati di violenze psicologiche, verbali ed economiche. Il marito è morto lo stesso giorno schiantandosi in auto contro un camion: per gli inquirenti un probabile suicidio."),
+    dict(nome="Fatima Lmouden", eta=40, data="2026-12-21", luogo="Rocchetta di Vara (SP)",
+         causa="Coltellate", autore="Mohamed El Haouzi", relazione="marito",
+         categoria="C", nota="A febbraio aveva denunciato il marito per maltrattamenti insieme alla figlia Fatiha, uccisa due giorni dopo. L'uomo ha confessato. Indagini in corso."),
+    dict(nome="Fatiha El Haouzi", eta=22, data="2026-12-23", luogo="Città Sant'Angelo (PE)",
+         causa="Coltellate", autore="Mohamed El Haouzi", relazione="padre",
+         categoria="A", nota="A febbraio aveva denunciato il padre per maltrattamenti insieme alla madre Fatima, uccisa due giorni prima. Femminicidio art. 577-bis c.p. contestato. Arrestato in flagranza."),
 ]
 
 ESCLUSE = [
@@ -143,6 +155,8 @@ ESCLUSE = [
     dict(nome="Immacolata Paolino", eta=82, data="2026-11-16", luogo="Serre (SA)", motivo="Partner – contesto di malattia o assistenza", spiegazione="Lei era malata e costretta a letto da tempo."),
     dict(nome="Elda Capuano", eta=88, data="2026-11-17", luogo="Castel San Giorgio (SA)", motivo="Familiare – da approfondire", spiegazione="Il parente ha confessato: l'avrebbe uccisa perché si era intromessa in una lite con la moglie, appena aggredita. Caso limite: da rivalutare."),
     dict(nome="Emma Rosa Rey", eta=61, data="2026-11-17", luogo="Bossico (BG)", motivo="Partner – contesto di malattia o assistenza", spiegazione="Lei, malata, gli avrebbe chiesto di farla finita. Indagini in corso."),
+    dict(nome="Grazia Rascallà", eta=67, data="2026-12-06", luogo="Ladispoli (RM)", motivo="Familiare – nessun movente di genere documentato", spiegazione="Uccisa dal figlio, che ha confessato. Movente ancora da chiarire."),
+    dict(nome="Nadia Assimedine", eta=41, data="2026-12-19", luogo="Benevento", motivo="In corso di accertamento", spiegazione="Trovata morta in casa il 19 dicembre. Si stava separando dal marito. Si indaga per omicidio, autore da accertare. Da riverificare."),
 ]
 
 METODO = {
@@ -160,7 +174,7 @@ METODO = {
     "limiti": "È un conteggio che può cambiare: un'accusa può essere riqualificata nel corso delle indagini, come è già successo in due casi di questa lista (Rebaudo e D'Alessandro), facendoli uscire o entrare nel conteggio. Inoltre molti dei casi che abbiamo escluso sarebbero comunque femminicidi secondo la definizione più ampia usata dall'Istat (qualunque donna uccisa da un partner o da un ex, a prescindere dal movente), anche se la procura non ha contestato il 577-bis: lo segnaliamo caso per caso nella lista qui sopra."
 }
 
-out = {"aggiornato_al": "2026-11-28", "femminicidi": FEMMINICIDI, "escluse": ESCLUSE, "metodo": METODO}
-with open("/home/claude/femminicidi-italia-2026/data/femminicidi.json", "w", encoding="utf-8") as f:
+out = {"aggiornato_al": "2026-12-24", "femminicidi": FEMMINICIDI, "escluse": ESCLUSE, "metodo": METODO}
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "femminicidi.json"), "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=2)
 print("femminicidi:", len(FEMMINICIDI), "escluse:", len(ESCLUSE))

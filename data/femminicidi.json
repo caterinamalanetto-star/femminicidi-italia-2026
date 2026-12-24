@@ -1,5 +1,5 @@
 {
-  "aggiornato_al": "2026-11-28",
+  "aggiornato_al": "2026-12-24",
   "femminicidi": [
     {
       "nome": "Linda Iyekeoretin",
@@ -207,8 +207,8 @@
       "causa": "Investimento con l'auto",
       "autore": "Fulvio Ielmini",
       "relazione": "ex partner",
-      "categoria": "C",
-      "nota": "Non accettava la fine della relazione: rifiuto di un rapporto affettivo. Reato contestato: omicidio volontario."
+      "categoria": "A",
+      "nota": "Non accettava la fine della relazione: rifiuto di un rapporto affettivo. Femminicidio aggravato contestato. Arrestato."
     },
     {
       "nome": "Fatiha El Afghani",
@@ -231,6 +231,50 @@
       "relazione": "fidanzato convivente",
       "categoria": "B",
       "nota": "Dopo sei anni insieme, lei aveva deciso di lasciarlo: rifiuto di un rapporto affettivo. L'autore si è tolto la vita gettandosi da un viadotto dopo aver chiamato il 112 confessando l'omicidio: reato estinto."
+    },
+    {
+      "nome": "Floriana Gurrieri",
+      "eta": 28,
+      "data": "2026-12-15",
+      "luogo": "Ragusa (RG)",
+      "causa": "Coltellate",
+      "autore": "Bledar Hoxhaj",
+      "relazione": "ex partner",
+      "categoria": "A",
+      "nota": "Lei aveva interrotto la relazione. Uccisa nella notte tra il 14 e il 15 dicembre. L'ex è accusato di femminicidio: fermo convalidato."
+    },
+    {
+      "nome": "Negica Stojkova",
+      "eta": 56,
+      "data": "2026-12-15",
+      "luogo": "Dogliani (CN)",
+      "causa": "Coltellate",
+      "autore": "Zoran Taneski",
+      "relazione": "marito",
+      "categoria": "B",
+      "nota": "La figlia ha riferito ai magistrati di violenze psicologiche, verbali ed economiche. Il marito è morto lo stesso giorno schiantandosi in auto contro un camion: per gli inquirenti un probabile suicidio."
+    },
+    {
+      "nome": "Fatima Lmouden",
+      "eta": 40,
+      "data": "2026-12-21",
+      "luogo": "Rocchetta di Vara (SP)",
+      "causa": "Coltellate",
+      "autore": "Mohamed El Haouzi",
+      "relazione": "marito",
+      "categoria": "C",
+      "nota": "A febbraio aveva denunciato il marito per maltrattamenti insieme alla figlia Fatiha, uccisa due giorni dopo. L'uomo ha confessato. Indagini in corso."
+    },
+    {
+      "nome": "Fatiha El Haouzi",
+      "eta": 22,
+      "data": "2026-12-23",
+      "luogo": "Città Sant'Angelo (PE)",
+      "causa": "Coltellate",
+      "autore": "Mohamed El Haouzi",
+      "relazione": "padre",
+      "categoria": "A",
+      "nota": "A febbraio aveva denunciato il padre per maltrattamenti insieme alla madre Fatima, uccisa due giorni prima. Femminicidio art. 577-bis c.p. contestato. Arrestato in flagranza."
     }
   ],
   "escluse": [
@@ -817,6 +861,22 @@
       "luogo": "Bossico (BG)",
       "motivo": "Partner – contesto di malattia o assistenza",
       "spiegazione": "Lei, malata, gli avrebbe chiesto di farla finita. Indagini in corso."
+    },
+    {
+      "nome": "Grazia Rascallà",
+      "eta": 67,
+      "data": "2026-12-06",
+      "luogo": "Ladispoli (RM)",
+      "motivo": "Familiare – nessun movente di genere documentato",
+      "spiegazione": "Uccisa dal figlio, che ha confessato. Movente ancora da chiarire."
+    },
+    {
+      "nome": "Nadia Assimedine",
+      "eta": 41,
+      "data": "2026-12-19",
+      "luogo": "Benevento",
+      "motivo": "In corso di accertamento",
+      "spiegazione": "Trovata morta in casa il 19 dicembre. Si stava separando dal marito. Si indaga per omicidio, autore da accertare. Da riverificare."
     }
   ],
   "metodo": {

@@ -15,8 +15,8 @@
 <body>
 <main class="radar">
   <header>
-    <h1 class="r-title">Ventuno donne uccise per femminicidio in Italia nel 2026</h1>
-    <p class="r-sub">Casi di femminicidio registrati fino ad oggi (28/11/2026)</p>
+    <h1 class="r-title">Venticinque donne uccise per femminicidio in Italia nel 2026</h1>
+    <p class="r-sub">Casi di femminicidio registrati fino ad oggi (24/12/2026)</p>
   </header>
 
   <div class="r-big" id="big" aria-hidden="true">
@@ -84,7 +84,7 @@
   }
 
   var DATA = null, ORDER = [], currentPos = 0;
-  var MOTIVO_FOTO_MANCANTE = "Foto non disponibile: non è stato possibile reperire un'immagine pubblicabile di questa persona.";
+  var MOTIVO_FOTO_MANCANTE = "Foto non disponibile.";
 
   function photoExists(src) {
     return new Promise(function (resolve) {
@@ -155,10 +155,7 @@
       img.onerror = function () {
         card.classList.add("is-placeholder");
         img.remove();
-        var reason = document.createElement("span");
-        reason.className = "f-card__reason";
-        reason.textContent = MOTIVO_FOTO_MANCANTE;
-        label.appendChild(reason);
+        card.setAttribute("aria-label", v.nome + " (foto non disponibile)");
       };
 
       var label = document.createElement("div");
